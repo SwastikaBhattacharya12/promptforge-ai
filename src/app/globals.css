@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  
+  --color-background: #F8F5EF;
+  --color-surface: #FFFFFF;
+  --color-primary: #1A1A1A;
+  --color-secondary: #5C5C5C;
+  --color-accent: #B45F06;
+  --color-accent-hover: #D97706;
+  --color-border: #E7E2D9;
+  --color-success: #3F6B4F;
+  --color-shadow: rgba(0, 0, 0, 0.08);
+
+  --animate-float-slow: float-slow 14s ease-in-out infinite;
+  --animate-float-medium: float-medium 10s ease-in-out infinite;
+  --animate-float-fast: float-fast 7s ease-in-out infinite;
+  --animate-gradient-shift: gradient-shift 15s ease infinite;
+
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0px) rotate(-1deg) scale(1); }
+    50% { transform: translateY(-22px) rotate(1deg) scale(1.03); }
+  }
+  @keyframes float-medium {
+    0%, 100% { transform: translateY(0px) rotate(1deg) scale(1.02); }
+    50% { transform: translateY(-18px) rotate(-1deg) scale(0.98); }
+  }
+  @keyframes float-fast {
+    0%, 100% { transform: translateY(0px) rotate(0.5deg) scale(0.99); }
+    50% { transform: translateY(-14px) rotate(-0.5deg) scale(1.01); }
+  }
+  @keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  --animate-globe-rotate: globe-rotate 45s linear infinite;
+
+  @keyframes globe-rotate {
+    0% { transform: translateX(0px); }
+    100% { transform: translateX(-800px); }
+  }
+}
+
+:root {
+  --background: #F8F5EF;
+  --foreground: #1A1A1A;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Custom premium scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F8F5EF;
+}
+::-webkit-scrollbar-thumb {
+  background: #E7E2D9;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C4BCAE;
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(231, 226, 217, 0.6);
+}
+
+/* Subtle Grain Overlay */
+.bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.015'/%3E%3C/svg%3E");
+}
+
